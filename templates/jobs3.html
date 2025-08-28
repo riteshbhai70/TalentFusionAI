@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - MyOnsiteHealthCareTalentFusion AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --dark-charcoal: #333333;
+            --light-gray: #F8FAFC;
+            --positive-green: #10B981;
+            --alert-red: #EF4444;
+            --warning-amber: #F59E0B;
+            --border-radius: 8px;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+            --sidebar-width: 260px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--light-gray); color: var(--dark-charcoal); line-height: 1.6; }
+        .app-container { display: flex; min-height: 100vh; position: relative; overflow-x: hidden;}
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background-color: white; 
+            border-right: 2px solid var(--dark-charcoal); 
+            padding: 1.5rem 1rem; 
+            position: fixed; 
+            height: 100%; 
+            left: 0;
+            top: 0;
+            overflow-y: auto; 
+            z-index: 1100;
+            transition: transform 0.3s ease-in-out;
+        }
+        .logo { font-weight: 700; font-size: 1.4rem; margin-bottom: 2rem; padding: 0 0.5rem; color: var(--primary-blue); }
+        .logo span { color: var(--dark-charcoal); }
+        .nav-item { display: flex; align-items: center; padding: 0.8rem 1rem; margin-bottom: 0.5rem; border-radius: var(--border-radius); cursor: pointer; transition: all 0.2s; text-decoration: none; color: var(--dark-charcoal); }
+        .nav-item:hover, .nav-item.active { background-color: rgba(0, 102, 204, 0.1); color: var(--primary-blue); }
+        .nav-item i { margin-right: 0.8rem; font-size: 1.2rem; width: 24px; text-align: center; }
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 1.5rem 2rem; transition: margin-left 0.3s ease-in-out; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; margin-bottom: 2rem; }
+        .hamburger-btn {
+            display: none; /* Hidden by default */
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark-charcoal);
+            z-index: 1200;
+        }
+        .search-bar { display: flex; align-items: center; background: white; border: 2px solid var(--dark-charcoal); border-radius: var(--border-radius); padding: 0.5rem 1rem; width: 300px; }
+        .search-bar input { border: none; outline: none; width: 100%; font-family: 'Inter', sans-serif; }
+        .user-actions { display: flex; align-items: center; gap: 1.5rem; }
+        .notification-bell { position: relative; cursor: pointer; }
+        .notification-badge { position: absolute; top: -5px; right: -5px; background-color: var(--alert-red); color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+        .user-profile { display: flex; align-items: center; cursor: pointer; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; margin-right: 0.5rem; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;}
+        .page-header h1 { font-size: 2rem; font-weight: 700; }
+        .btn-primary { background-color: var(--primary-blue); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: var(--border-radius); font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+        .btn-primary:hover { background-color: #0052A3; }
+        .content-card { background-color: white; border: 2px solid var(--dark-charcoal); border-radius: var(--border-radius); box-shadow: var(--card-shadow); overflow-x: auto;}
+        .table-container { padding: 1.5rem; min-width: 600px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #E5E7EB; }
+        th { font-size: 0.8rem; font-weight: 600; color: #64748B; text-transform: uppercase; }
+        .status-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+        .status-active { background-color: rgba(16, 185, 129, 0.2); color: var(--positive-green); }
+        .status-closed { background-color: rgba(100, 116, 139, 0.2); color: #64748B; }
+        .status-draft { background-color: rgba(245, 158, 11, 0.2); color: var(--warning-amber); }
+        .action-icon { cursor: pointer; margin: 0 0.5rem; color: #64748B; transition: color 0.2s; }
+        .action-icon:hover { color: var(--primary-blue); }
+
+        /* Modal Styles */
+        .modal-backdrop { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+        .modal { background-color: #fefefe; margin: auto; padding: 20px; border: 2px solid var(--dark-charcoal); border-radius: var(--border-radius); width: 90%; max-width: 500px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #E5E7EB; }
+        .modal-title { font-size: 1.5rem; font-weight: 600; }
+        .modal-close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .modal-body { padding-top: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: .5rem; font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: .8rem; font-size: 1rem; border-radius: var(--border-radius); border: 2px solid #E5E7EB; }
+        
+        /* Responsive Styles for Hamburger Menu */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%); /* Hidden by default on mobile */
+                box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            }
+            .sidebar.open {
+                transform: translateX(0); /* Shown when .open class is added */
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .hamburger-btn {
+                display: block; /* Visible on mobile */
+            }
+            .top-bar {
+                justify-content: space-between;
+                width: 100%;
+            }
+            /* Rearrange top bar to have hamburger on the left */
+            .top-bar .search-bar {
+                display: none; /* Hiding search on mobile top bar for simplicity */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar" id="sidebar">
+   <div class="logo">
+                <i class="fas fa-brain"></i> <span class="logo-text">MyOnsiteHealthCare <br> TalentFusion AI</span>
+
+            </div>
+            
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-th-large"></i> <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="jobs.html" class="nav-item active">
+                <i class="fas fa-briefcase"></i> <span class="nav-text">Jobs</span>
+            </a>
+            <a href="candidates.html" class="nav-item">
+                <i class="fas fa-users"></i> <span class="nav-text">Candidates</span>
+            </a>
+            <a href="analytics.html" class="nav-item">
+                <i class="fas fa-chart-line"></i> <span class="nav-text">Analytics</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i> <span class="nav-text">Settings</span>
+            </a>
+            <a href="help.html" class="nav-item">
+                <i class="fas fa-question-circle"></i> <span class="nav-text">Help & Support</span>
+            </a>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="user-actions">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">RK</div>
+                        <div class="user-info">
+                            <div class="user-name">Ritesh Kumar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h1>Manage Job Postings</h1>
+                <button id="addJobBtn" class="btn-primary"><i class="fas fa-plus"></i> Post a New Job</button>
+            </div>
+            
+            <div class="content-card">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Department</th>
+                                <th>Location</th>
+                                <th>Applicants</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in jobs %}
+                            <tr data-job-id="{{ job.id }}">
+                                <td><strong>{{ job.title }}</strong></td>
+                                <td>{{ job.department }}</td>
+                                <td>{{ job.location or 'Remote' }}</td>
+                                <td>{{ job.applicant_count }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ job.status.lower() }}">{{ job.status }}</span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-edit action-icon edit-btn" title="Edit Job"></i>
+                                    <i class="fas fa-trash action-icon delete-btn" title="Delete Job"></i>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No job postings found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="jobModal" class="modal-backdrop">
+        </div>
+
+<script>
+// --- Hamburger Menu Script ---
+document.addEventListener('DOMContentLoaded', function () {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    hamburgerBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+    });
+
+    // Optional: Close sidebar when clicking outside of it on mobile
+    document.addEventListener('click', function(event) {
+        const isClickInsideSidebar = sidebar.contains(event.target);
+        const isClickOnHamburger = hamburgerBtn.contains(event.target);
+        if (!isClickInsideSidebar && !isClickOnHamburger && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+        }
+    });
+});
+
+// --- Your existing Modal & Form Script ---
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('jobModal');
+    // Ensure modal exists before adding listeners
+    if (modal) { 
+        const addJobBtn = document.getElementById('addJobBtn');
+        const closeBtn = modal.querySelector('.modal-close');
+        const jobForm = document.getElementById('jobForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const jobIdField = document.getElementById('jobId');
+
+        const openModal = () => modal.style.display = 'flex';
+        const closeModal = () => modal.style.display = 'none';
+
+        addJobBtn.onclick = () => {
+            jobForm.reset();
+            jobIdField.value = '';
+            modalTitle.textContent = 'Add New Job';
+            openModal();
+        };
+        if(closeBtn) closeBtn.onclick = closeModal;
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                closeModal();
+            }
+        };
+
+        jobForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const jobId = jobIdField.value;
+            const url = jobId ? `/api/jobs/update/${jobId}` : '/api/jobs/create';
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    location.reload();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            })
+            .catch(err => console.error('Form submission error:', err));
+        });
+    }
+    
+    // const table = document.querySelector('table');
+    // if(table) {
+    //     table.addEventListener('click', function (e) {
+    //         const target = e.target;
+    //         const row = target.closest('tr');
+    //         if (!row || !row.dataset.jobId) return;
+    //         const jobId = row.dataset.jobId;
+
+    //         if (target.classList.contains('edit-btn')) {
+    //             // Fetch and populate modal logic...
+    //         }
+
+    //         if (target.classList.contains('delete-btn')) {
+    //             // Delete logic...
+    //         }
+    //     });
+
+
+        // --- Action Buttons (Edit & Delete) ---
+    document.querySelector('table').addEventListener('click', function (e) {
+        const target = e.target;
+        const row = target.closest('tr');
+        if (!row) return;
+        const jobId = row.dataset.jobId;
+
+        // Handle Edit
+        if (target.classList.contains('edit-btn')) {
+            fetch(`/api/jobs/${jobId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        jobIdField.value = data.id;
+                        document.getElementById('title').value = data.title;
+                        document.getElementById('department').value = data.department;
+                        document.getElementById('location').value = data.location;
+                        document.getElementById('status').value = data.status;
+                        modalTitle.textContent = 'Edit Job';
+                        openModal();
+                    }
+                });
+        }
+
+        // Handle Delete
+        if (target.classList.contains('delete-btn')) {
+            if (confirm('Are you sure you want to delete this job posting?')) {
+                fetch(`/api/jobs/delete/${jobId}`, { method: 'DELETE' })
+                    .then(res => res.json())
+                    .then(result => {
+                        if (result.success) {
+                            row.remove();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    });
+            }
+        }
+    });
+    });
+</script>
+
+</body>
+</html>

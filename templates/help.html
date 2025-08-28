@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help & Support - MyOnsiteHealthCareTalentFusion AI</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary-blue: #0066cc;
+      --dark-charcoal: #333333;
+      --light-gray: #f8fafc;
+      --border-radius: 8px;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07),
+        0 1px 3px rgba(0, 0, 0, 0.06);
+      --sidebar-width: 260px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--light-gray);
+      color: var(--dark-charcoal);
+      line-height: 1.6;
+    }
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: white;
+      border-right: 2px solid var(--dark-charcoal);
+      padding: 1.5rem 1rem;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      padding: 0 0.5rem;
+      color: var(--primary-blue);
+    }
+    .logo span {
+      color: var(--dark-charcoal);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .nav-item:hover,
+    .nav-item.active {
+      background-color: rgba(0, 102, 204, 0.1);
+      color: var(--primary-blue);
+    }
+    .nav-item i {
+      margin-right: 0.8rem;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 1.5rem 2rem;
+      min-width: 0;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .page-header p {
+      color: #64748b;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+    .content-card {
+      background-color: white;
+      border: 2px solid var(--dark-charcoal);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+      padding: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1rem 0;
+    }
+    .faq-item summary {
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      outline: none;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-item p {
+      margin-top: 0.5rem;
+      color: #64748b;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #e5e7eb;
+      font-family: "Inter", sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary-blue);
+      outline: none;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background-color: #0052a3;
+    }
+    /* Responsive for smaller screens */
+    @media (max-width: 900px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-content {
+        margin-left: var(--sidebar-width);
+        padding: 1.5rem 1rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .sidebar {
+        position: fixed;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid var(--dark-charcoal);
+        padding: 0.75rem 1rem;
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .nav-item {
+        flex: 0 0 auto;
+        margin-right: 1rem;
+        padding: 0.6rem 1rem;
+        border-radius: var(--border-radius);
+      }
+      .main-content {
+        margin-left: 0;
+        margin-top: 4.5rem;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar" role="navigation" aria-label="Main navigation">
+      <!-- <div class="logo" aria-label="TalentFusion AI logo">
+        <i class="fas fa-brain" aria-hidden="true"></i>
+        <span class="logo-text">TalentFusion AI</span>
+      </div>
+      <div class="nav-item" tabindex="0">
+        <i class="fas fa-th-large" aria-hidden="true"></i> <span class="nav-text">Dashboard</span>
+      </div>
+      <div class="nav-item" tabindex="0">
+        <i class="fas fa-briefcase" aria-hidden="true"></i> <span class="nav-text">Jobs</span>
+      </div>
+      <div class="nav-item" tabindex="0">
+        <i class="fas fa-users" aria-hidden="true"></i> <span class="nav-text">Candidates</span>
+      </div>
+      <div class="nav-item" tabindex="0">
+        <i class="fas fa-chart-line" aria-hidden="true"></i> <span class="nav-text">Analytics</span>
+      </div>
+      <div class="nav-item" tabindex="0">
+        <i class="fas fa-cog" aria-hidden="true"></i> <span class="nav-text">Settings</span>
+      </div>
+      <div class="nav-item active" tabindex="0">
+        <i class="fas fa-question-circle" aria-hidden="true"></i>
+        <span class="nav-text">Help & Support</span>
+      </div> -->
+      <div class="logo">
+                <i class="fas fa-brain"></i> <span class="logo-text">MyOnsiteHealthCare <br> TalentFusion AI</span>
+
+            </div>
+      
+  <a href="index.html" class="nav-item active">
+    <i class="fas fa-th-large"></i> <span class="nav-text">Dashboard</span>
+  </a>
+  <a href="jobs.html" class="nav-item">
+    <i class="fas fa-briefcase"></i> <span class="nav-text">Jobs</span>
+  </a>
+  <a href="candidates.html" class="nav-item">
+    <i class="fas fa-users"></i> <span class="nav-text">Candidates</span>
+  </a>
+  <a href="analytics.html" class="nav-item">
+    <i class="fas fa-chart-line"></i> <span class="nav-text">Analytics</span>
+  </a>
+  <a href="settings.html" class="nav-item">
+    <i class="fas fa-cog"></i> <span class="nav-text">Settings</span>
+  </a>
+  <a href="help.html" class="nav-item">
+    <i class="fas fa-question-circle"></i> <span class="nav-text">Help & Support</span>
+  </a>
+    </nav>
+
+    <main class="main-content" role="main">
+      <header class="page-header">
+        <h1>Help Center</h1>
+        <p>How can we help you today?</p>
+      </header>
+
+      <section class="content-grid" aria-label="Help and support content">
+        <article class="content-card">
+          <h2 class="card-title">Frequently Asked Questions</h2>
+
+          <details class="faq-item" aria-expanded="false">
+            <summary>How does the AI candidate scoring work?</summary>
+            <p>
+              Our AI analyzes resumes against your job description, identifying
+              key skills, experience, and qualifications to generate a match
+              score.
+            </p>
+          </details>
+
+          <details class="faq-item" aria-expanded="false">
+            <summary>Can I customize the hiring pipeline stages?</summary>
+            <p>
+              Yes, under Settings &gt; Pipeline, you can add, remove, and rename
+              the stages of your Kanban board to match your company's workflow.
+            </p>
+          </details>
+
+          <details class="faq-item" aria-expanded="false">
+            <summary>How do I run a bias report?</summary>
+            <p>
+              Navigate to the Analytics page and select the "Bias Report" tab.
+              Choose the job posting you wish to analyze to generate the report.
+            </p>
+          </details>
+        </article>
+
+        <article class="content-card">
+          <h2 class="card-title">Contact Support</h2>
+          <form id="support-form">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Prevent form reload on submit, simple example
+    document.getElementById('support-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Thank you for contacting support! We will get back to you shortly.');
+      this.reset();
+    });
+
+
+    
+  </script>
+
+
+<script>
+document.getElementById('support-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    fetch('/api/submit-ticket', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            alert('Thank you! Your support ticket has been submitted.');
+            form.reset();
+        // } else {
+        //     alert('Error: ' + result.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An unexpected error occurred. Please try again.');
+    });
+});
+</script>
+</body>
+</html>

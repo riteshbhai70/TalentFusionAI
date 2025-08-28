@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings - MyOnsiteHealthCareTalentFusion AI</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary-blue: #0066cc;
+      --dark-charcoal: #333333;
+      --light-gray: #f8fafc;
+      --border-radius: 8px;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07),
+        0 1px 3px rgba(0, 0, 0, 0.06);
+      --sidebar-width: 260px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--light-gray);
+      color: var(--dark-charcoal);
+      line-height: 1.6;
+    }
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: white;
+      border-right: 2px solid var(--dark-charcoal);
+      padding: 1.5rem 1rem;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      padding: 0 0.5rem;
+      color: var(--primary-blue);
+    }
+    .logo span {
+      color: var(--dark-charcoal);
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-item:hover,
+    .nav-item.active {
+      background-color: rgba(0, 102, 204, 0.1);
+      color: var(--primary-blue);
+    }
+    .nav-item i {
+      margin-right: 0.8rem;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 1.5rem 2rem;
+    }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    .settings-card {
+      background-color: white;
+      border: 2px solid var(--dark-charcoal);
+      border-radius: var(--border-radius);
+      box-shadow: var(--card-shadow);
+    }
+    .settings-tabs {
+      display: flex;
+      border-bottom: 2px solid #e5e7eb;
+      padding: 0 1.5rem;
+      user-select: none;
+    }
+    .tab-button {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-bottom-color 0.2s;
+    }
+    .tab-button.active {
+      border-bottom-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+    .settings-content {
+      padding: 2rem 1.5rem;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .form-group input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.8rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #e5e7eb;
+      font-family: "Inter", sans-serif;
+    }
+    .btn-primary {
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-primary:hover {
+      background-color: #0052a3;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="sidebar">
+         <div class="logo">
+                <i class="fas fa-brain"></i> <span class="logo-text">MyOnsiteHealthCare <br> TalentFusion AI</span>
+
+            </div>
+     
+  <a href="index.html" class="nav-item active">
+    <i class="fas fa-th-large"></i> <span class="nav-text">Dashboard</span>
+  </a>
+  <a href="jobs.html" class="nav-item">
+    <i class="fas fa-briefcase"></i> <span class="nav-text">Jobs</span>
+  </a>
+  <a href="candidates.html" class="nav-item">
+    <i class="fas fa-users"></i> <span class="nav-text">Candidates</span>
+  </a>
+  <a href="analytics.html" class="nav-item">
+    <i class="fas fa-chart-line"></i> <span class="nav-text">Analytics</span>
+  </a>
+  <a href="settings.html" class="nav-item">
+    <i class="fas fa-cog"></i> <span class="nav-text">Settings</span>
+  </a>
+  <a href="help.html" class="nav-item">
+    <i class="fas fa-question-circle"></i> <span class="nav-text">Help & Support</span>
+  </a>
+    </div>
+
+    <main class="main-content" role="main">
+      <div class="page-header">
+        <h1>Settings</h1>
+      </div>
+
+      <section class="settings-card" aria-label="Settings Tabs">
+        <nav class="settings-tabs" role="tablist" aria-label="Settings Sections">
+          <button
+            class="tab-button active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="profile-tab"
+            id="profile-tab-btn"
+            tabindex="0"
+          >
+            Profile
+          </button>
+          <button
+            class="tab-button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="notifications-tab"
+            id="notifications-tab-btn"
+            tabindex="-1"
+          >
+            Notifications
+          </button>
+          <button
+            class="tab-button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="integrations-tab"
+            id="integrations-tab-btn"
+            tabindex="-1"
+          >
+            Integrations
+          </button>
+        </nav>
+
+        <div class="settings-content">
+          <div
+            id="profile-tab"
+            class="tab-content active"
+            role="tabpanel"
+            aria-labelledby="profile-tab-btn"
+          >
+            <form>
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  value="Ritesh Kumar"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value="rajr812XXX@gmail.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="role">Role</label>
+                <input
+                  type="text"
+                  id="role"
+                  name="role"
+                  value="Senior Recruiter"
+                  disabled
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label for="password">New Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter new password"
+                />
+              </div>
+              <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+          </div>
+
+          <div
+            id="notifications-tab"
+            class="tab-content"
+            role="tabpanel"
+            aria-labelledby="notifications-tab-btn"
+            tabindex="0"
+          >
+            <p>Notification settings will be available here soon.</p>
+          </div>
+
+          <div
+            id="integrations-tab"
+            class="tab-content"
+            role="tabpanel"
+            aria-labelledby="integrations-tab-btn"
+            tabindex="0"
+          >
+            <p>Integrations settings will be available here soon.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab-button");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        // Remove active states
+        tabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+          t.setAttribute("tabindex", "-1");
+        });
+        tabContents.forEach((content) => content.classList.remove("active"));
+
+        // Activate the clicked tab
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        tab.setAttribute("tabindex", "0");
+        tabContents[index].classList.add("active");
+        tabContents[index].focus();
+      });
+    });
+  </script>
+</body>
+</html>

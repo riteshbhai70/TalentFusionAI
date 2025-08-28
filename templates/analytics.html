@@ -1,0 +1,1049 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytics - MyOnsiteHealthCareTalentFusion AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --dark-charcoal: #333333;
+            --light-gray: #F8FAFC;
+            --border-radius: 8px;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+            --sidebar-width: 260px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-charcoal);
+            line-height: 1.6;
+        }
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            border-right: 2px solid var(--dark-charcoal);
+            padding: 1.5rem 1rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i {
+            font-size: 1.8rem;
+        }
+        .logo span {
+            color: var(--dark-charcoal);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: inherit;
+            text-decoration: none;
+        }
+        .nav-item:hover,
+        .nav-item.active {
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-blue);
+        }
+        .nav-item i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem 2rem;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.5rem 0;
+            margin-bottom: 2rem;
+        }
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .user-name {
+            font-weight: 600;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            flex: 1 1 auto;
+            min-width: 220px;
+        }
+        .date-filter {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            flex: 0 0 auto;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        .chart-card {
+            background-color: white;
+            border: 2px solid var(--dark-charcoal);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+        }
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 480px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--dark-charcoal);
+                display: flex;
+                overflow-x: auto;
+            }
+            .nav-item {
+                flex: 0 0 auto;
+                margin-right: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+             <a href="index.html" class="nav-item active">
+    <i class="fas fa-th-large"></i> <span class="nav-text">Dashboard</span>
+  </a>
+  <a href="jobs.html" class="nav-item">
+    <i class="fas fa-briefcase"></i> <span class="nav-text">Jobs</span>
+  </a>
+  <a href="candidates.html" class="nav-item">
+    <i class="fas fa-users"></i> <span class="nav-text">Candidates</span>
+  </a>
+  <a href="analytics.html" class="nav-item">
+    <i class="fas fa-chart-line"></i> <span class="nav-text">Analytics</span>
+  </a>
+  <a href="settings.html" class="nav-item">
+    <i class="fas fa-cog"></i> <span class="nav-text">Settings</span>
+  </a>
+  <a href="help.html" class="nav-item">
+    <i class="fas fa-question-circle"></i> <span class="nav-text">Help & Support</span>
+  </a>
+        </div>
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="user-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar">SJ</div>
+                        <div class="user-info">
+                            <div class="user-name">Sarah Johnson</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h1>Recruitment Analytics</h1>
+                <input type="date" class="date-filter" />
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Hiring Funnel</div>
+                    <canvas id="hiringFunnelChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Application Sources</div>
+                    <canvas id="applicationSourceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Average Time-to-Hire (Days)</div>
+                    <canvas id="timeToHireChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Offer Acceptance Rate</div>
+                    <canvas id="acceptanceRateChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Hiring Funnel (simulated as a horizontal bar chart)
+            const hiringCtx = document.getElementById("hiringFunnelChart").getContext("2d");
+            new Chart(hiringCtx, {
+                type: "bar",
+                data: {
+                    labels: ["Applicants", "Phone Screen", "Interview", "Offer", "Hired"],
+                    datasets: [
+                        {
+                            label: "Candidates",
+                            data: [300, 150, 75, 40, 25],
+                            backgroundColor: [
+                                "#0066CC",
+                                "#3385FF",
+                                "#66A3FF",
+                                "#99C2FF",
+                                "#CCE0FF",
+                            ],
+                        },
+                    ],
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true },
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Number of Candidates",
+                            },
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Stages",
+                            },
+                        },
+                    },
+                },
+            });
+
+            // Application Sources (doughnut chart)
+            const appSourceCtx = document
+                .getElementById("applicationSourceChart")
+                .getContext("2d");
+            new Chart(appSourceCtx, {
+                type: "doughnut",
+                data: {
+                    labels: [
+                        "LinkedIn",
+                        "Indeed",
+                        "Referral",
+                        "Company Website",
+                        "Other",
+                    ],
+                    datasets: [
+                        {
+                            label: "Applications",
+                            data: [120, 90, 60, 30, 20],
+                            backgroundColor: [
+                                "#0066CC",
+                                "#3385FF",
+                                "#66A3FF",
+                                "#99C2FF",
+                                "#CCE0FF",
+                            ],
+                            borderWidth: 1,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "right" },
+                        tooltip: { enabled: true },
+                    },
+                },
+            });
+
+            // Average Time-to-Hire (line chart)
+            const timeToHireCtx = document
+                .getElementById("timeToHireChart")
+                .getContext("2d");
+            new Chart(timeToHireCtx, {
+                type: "line",
+                data: {
+                    labels: [
+                        "Jan",
+                        "Feb",
+                        "Mar",
+                        "Apr",
+                        "May",
+                        "Jun",
+                        "Jul",
+                        "Aug",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dec",
+                    ],
+                    datasets: [
+                        {
+                            label: "Days",
+                            data: [30, 28, 32, 29, 31, 27, 26, 25, 29, 28, 30, 27],
+                            borderColor: "#0066CC",
+                            backgroundColor: "rgba(0, 102, 204, 0.2)",
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: "#0066CC",
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: { enabled: true },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Days",
+                            },
+                        },
+                    },
+                },
+            });
+
+            // Offer Acceptance Rate (pie chart)
+            const acceptanceRateCtx = document
+                .getElementById("acceptanceRateChart")
+                .getContext("2d");
+            new Chart(acceptanceRateCtx, {
+                type: "pie",
+                data: {
+                    labels: ["Accepted", "Declined"],
+                    datasets: [
+                        {
+                            label: "Offer Acceptance Rate",
+                            data: [85, 15],
+                            backgroundColor: ["#0066CC", "#CCCCCC"],
+                            borderWidth: 1,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "bottom" },
+                        tooltip: { enabled: true },
+                    },
+                },
+            });
+        });
+    </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Analytics - MyOnsiteHealthCareTalentFusion AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --dark-charcoal: #333333;
+            --light-gray: #F8FAFC;
+            --border-radius: 8px;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.06);
+            --sidebar-width: 260px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--dark-charcoal);
+            line-height: 1.6;
+        }
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            border-right: 2px solid var(--dark-charcoal);
+            padding: 1.5rem 1rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i {
+            font-size: 1.8rem;
+        }
+        .logo span {
+            color: var(--dark-charcoal);
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: inherit;
+            text-decoration: none;
+        }
+        .nav-item:hover,
+        .nav-item.active {
+            background-color: rgba(0, 102, 204, 0.1);
+            color: var(--primary-blue);
+        }
+        .nav-item i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem 2rem;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0.5rem 0;
+            margin-bottom: 2rem;
+        }
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        .user-name {
+            font-weight: 600;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            flex: 1 1 auto;
+            min-width: 220px;
+        }
+        .date-filter {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E5E7EB;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            flex: 0 0 auto;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        .chart-card {
+            background-color: white;
+            border: 2px solid var(--dark-charcoal);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+        }
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 480px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--dark-charcoal);
+                display: flex;
+                overflow-x: auto;
+            }
+            .nav-item {
+                flex: 0 0 auto;
+                margin-right: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+                  <div class="logo">
+                <i class="fas fa-brain"></i> <span class="logo-text">MyOnsiteHealthCare <br> TalentFusion AI</span>
+
+            </div>
+
+  <a href="index.html" class="nav-item active">
+    <i class="fas fa-th-large"></i> <span class="nav-text">Dashboard</span>
+  </a>
+  <a href="jobs.html" class="nav-item">
+    <i class="fas fa-briefcase"></i> <span class="nav-text">Jobs</span>
+  </a>
+  <a href="candidates.html" class="nav-item">
+    <i class="fas fa-users"></i> <span class="nav-text">Candidates</span>
+  </a>
+  <a href="analytics.html" class="nav-item">
+    <i class="fas fa-chart-line"></i> <span class="nav-text">Analytics</span>
+  </a>
+  <a href="settings.html" class="nav-item">
+    <i class="fas fa-cog"></i> <span class="nav-text">Settings</span>
+  </a>
+  <a href="help.html" class="nav-item">
+    <i class="fas fa-question-circle"></i> <span class="nav-text">Help & Support</span>
+  </a>
+        </div>
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="user-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar">RK</div>
+                        <div class="user-info">
+                            <div class="user-name">Ritesh Kumar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h1>Recruitment Analytics</h1>
+                <input type="date" class="date-filter" />
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-title">Hiring Funnel</div>
+                    <canvas id="hiringFunnelChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Application Sources</div>
+                    <canvas id="applicationSourceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Average Time-to-Hire (Days)</div>
+                    <canvas id="timeToHireChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Offer Acceptance Rate</div>
+                    <canvas id="acceptanceRateChart"></canvas>
+                </div>
+
+                <!-- New charts added here -->
+                <div class="chart-card">
+                    <div class="chart-title">Candidate Source by Department</div>
+                    <canvas id="candidateSourceDeptChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-title">Interview Success Rate</div>
+                    <canvas id="interviewSuccessRateChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Hiring Funnel (simulated as a horizontal bar chart)
+            const hiringCtx = document.getElementById("hiringFunnelChart").getContext("2d");
+            new Chart(hiringCtx, {
+                type: "bar",
+                data: {
+                    labels: ["Applicants", "Phone Screen", "Interview", "Offer", "Hired"],
+                    datasets: [
+                        {
+                            label: "Candidates",
+                            data: [300, 150, 75, 40, 25],
+                            backgroundColor: [
+                                "#0066CC",
+                                "#3385FF",
+                                "#66A3FF",
+                                "#99C2FF",
+                                "#CCE0FF",
+                            ],
+                        },
+                    ],
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true },
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Number of Candidates",
+                            },
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Stages",
+                            },
+                        },
+                    },
+                },
+            });
+
+            // Application Sources (doughnut chart)
+            const appSourceCtx = document
+                .getElementById("applicationSourceChart")
+                .getContext("2d");
+            new Chart(appSourceCtx, {
+                type: "doughnut",
+                data: {
+                    labels: [
+                        "LinkedIn",
+                        "Indeed",
+                        "Referral",
+                        "Company Website",
+                        "Other",
+                    ],
+                    datasets: [
+                        {
+                            label: "Applications",
+                            data: [120, 90, 60, 30, 20],
+                            backgroundColor: [
+                                "#0066CC",
+                                "#3385FF",
+                                "#66A3FF",
+                                "#99C2FF",
+                                "#CCE0FF",
+                            ],
+                            borderWidth: 1,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "right" },
+                        tooltip: { enabled: true },
+                    },
+                },
+            });
+
+            // Average Time-to-Hire (line chart)
+            const timeToHireCtx = document
+                .getElementById("timeToHireChart")
+                .getContext("2d");
+            new Chart(timeToHireCtx, {
+                type: "line",
+                data: {
+                    labels: [
+                        "Jan",
+                        "Feb",
+                        "Mar",
+                        "Apr",
+                        "May",
+                        "Jun",
+                        "Jul",
+                        "Aug",
+                        "Sep",
+                        "Oct",
+                        "Nov",
+                        "Dec",
+                    ],
+                    datasets: [
+                        {
+                            label: "Days",
+                            data: [30, 28, 32, 29, 31, 27, 26, 25, 29, 28, 30, 27],
+                            borderColor: "#0066CC",
+                            backgroundColor: "rgba(0, 102, 204, 0.2)",
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 4,
+                            pointBackgroundColor: "#0066CC",
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: { enabled: true },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: "Days",
+                            },
+                        },
+                    },
+                },
+            });
+
+            // Offer Acceptance Rate (pie chart)
+            const acceptanceRateCtx = document
+                .getElementById("acceptanceRateChart")
+                .getContext("2d");
+            new Chart(acceptanceRateCtx, {
+                type: "pie",
+                data: {
+                    labels: ["Accepted", "Declined"],
+                    datasets: [
+                        {
+                            label: "Offer Acceptance Rate",
+                            data: [85, 15],
+                            backgroundColor: ["#0066CC", "#CCCCCC"],
+                            borderWidth: 1,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "bottom" },
+                        tooltip: { enabled: true },
+                    },
+                },
+            });
+
+            // Candidate Source by Department (stacked bar chart with data labels)
+            const candidateSourceDeptCtx = document.getElementById("candidateSourceDeptChart").getContext("2d");
+            new Chart(candidateSourceDeptCtx, {
+                type: "bar",
+                data: {
+                    labels: ["Engineering", "Sales", "Marketing", "HR", "Finance"],
+                    datasets: [
+                        {
+                            label: "LinkedIn",
+                            data: [40, 25, 30, 15, 20],
+                            backgroundColor: "#0066CC",
+                        },
+                        {
+                            label: "Referral",
+                            data: [20, 15, 10, 5, 10],
+                            backgroundColor: "#3385FF",
+                        },
+                        {
+                            label: "Indeed",
+                            data: [15, 20, 25, 10, 5],
+                            backgroundColor: "#66A3FF",
+                        },
+                        {
+                            label: "Company Website",
+                            data: [10, 5, 15, 10, 8],
+                            backgroundColor: "#99C2FF",
+                        },
+                        {
+                            label: "Other",
+                            data: [5, 5, 3, 5, 2],
+                            backgroundColor: "#CCE0FF",
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "top" },
+                        tooltip: { enabled: true },
+                        datalabels: {
+                            display: true,
+                            color: "black",
+                            anchor: "end",
+                            align: "start",
+                            font: { weight: "bold" },
+                            formatter: function(value) {
+                                return value;
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: { display: true, text: "Departments" },
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            title: { display: true, text: "Number of Candidates" },
+                        },
+                    },
+                },
+                plugins: [ChartDataLabels],
+            });
+
+            // Interview Success Rate (horizontal bar chart with data labels)
+            const interviewSuccessCtx = document.getElementById("interviewSuccessRateChart").getContext("2d");
+            new Chart(interviewSuccessCtx, {
+                type: "bar",
+                data: {
+                    labels: ["Phone Screen", "Technical Interview", "Manager Interview", "Final Interview"],
+                    datasets: [
+                        {
+                            label: "Success Rate (%)",
+                            data: [70, 65, 60, 55],
+                            backgroundColor: "#0066CC",
+                        },
+                    ],
+                },
+                options: {
+                    indexAxis: "y",
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { enabled: true },
+                        datalabels: {
+                            display: true,
+                            color: "white",
+                            anchor: "end",
+                            align: "right",
+                            font: { weight: "bold" },
+                            formatter: function(value) {
+                                return value + "%";
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: { display: true, text: "Success Rate (%)" },
+                        },
+                        y: {
+                            title: { display: true, text: "Interview Stage" },
+                        },
+                    },
+                },
+                plugins: [ChartDataLabels],
+            });
+        });
+    </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Fetch all analytics data from our backend API
+    fetch('/api/analytics-data')
+        .then(response => response.json())
+        .then(data => {
+            // Now, use the data from the API to build the charts
+            renderHiringFunnelChart(data.hiring_funnel);
+            renderApplicationSourceChart(data.application_sources);
+            renderTimeToHireChart(data.time_to_hire);
+            renderAcceptanceRateChart(data.acceptance_rate);
+        })
+        .catch(error => console.error('Error fetching analytics data:', error));
+
+    // Function to render the Hiring Funnel Chart
+    function renderHiringFunnelChart(funnelData) {
+        const ctx = document.getElementById("hiringFunnelChart").getContext("2d");
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: funnelData.labels,
+                datasets: [{
+                    label: "Candidates",
+                    data: funnelData.values,
+                    backgroundColor: ["#0066CC", "#3385FF", "#66A3FF", "#99C2FF", "#CCE0FF", "#E6F0FF"],
+                }],
+            },
+            options: { indexAxis: "y", responsive: true, plugins: { legend: { display: false } } }
+        });
+    }
+
+    // Function to render the Application Sources Chart
+    function renderApplicationSourceChart(sourceData) {
+        const ctx = document.getElementById("applicationSourceChart").getContext("2d");
+        new Chart(ctx, {
+            type: "doughnut",
+            data: {
+                labels: sourceData.labels,
+                datasets: [{
+                    label: "Applications",
+                    data: sourceData.values,
+                    backgroundColor: ["#0066CC", "#3385FF", "#66A3FF", "#99C2FF", "#CCE0FF"],
+                }],
+            },
+            options: { responsive: true, plugins: { legend: { position: "right" } } }
+        });
+    }
+
+    // Function to render the Time-to-Hire Chart
+    function renderTimeToHireChart(timeData) {
+        const ctx = document.getElementById("timeToHireChart").getContext("2d");
+        new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: timeData.labels,
+                datasets: [{
+                    label: "Days",
+                    data: timeData.values,
+                    borderColor: "#0066CC",
+                    backgroundColor: "rgba(0, 102, 204, 0.2)",
+                    fill: true,
+                }],
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+    }
+    
+    // Function to render the Offer Acceptance Rate Chart
+    function renderAcceptanceRateChart(rateData) {
+        const ctx = document.getElementById("acceptanceRateChart").getContext("2d");
+        new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: rateData.labels,
+                datasets: [{
+                    data: rateData.values,
+                    backgroundColor: ["#0066CC", "#CCCCCC"],
+                }],
+            },
+            options: { responsive: true, plugins: { legend: { position: "bottom" } } }
+        });
+    }
+});
+</script>
+</body>
+</html>
+
